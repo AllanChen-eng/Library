@@ -20,19 +20,24 @@ function setDialog() {
   const titleValue = document.querySelector("#addTitle");
   const authorValue = document.querySelector("#addAuthor");
   const pageValue = document.querySelector("#addPage");
-  const readValue = document.querySelector("#addRead")
+  const readValue = document.querySelector("#addRead");
   addBookbtn.addEventListener("click", () => {
     bookDialog.showModal();
   });
   cancel.addEventListener("click", () => {
     bookDialog.close();
-  })
-form.addEventListener("submit", (e) =>{ 
+  });
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const bookData = new Book(titleValue.value,authorValue.value,pageValue.value,readValue.value);
+    const bookData = new Book(
+      titleValue.value,
+      authorValue.value,
+      pageValue.value,
+      readValue.value
+    );
     library.appendChild(createBookCard(bookData));
     bookDialog.close();
-})
+  });
 }
 
 function createBookCard(book) {
@@ -52,7 +57,7 @@ function createBookCard(book) {
   const exit = document.createElement("img");
   exit.classList.add("delete-button");
   exit.dataset.id = book.ID;
-  exit.setAttribute("src","x.svg");
+  exit.setAttribute("src", "x.svg");
   setDeleteScript(exit);
   bookOptions.appendChild(exit);
 
@@ -93,21 +98,20 @@ function createBookDataList(book) {
   return ul;
 }
 function setDeleteScript(btn) {
-    if(btn == null){
-  const deleteButton = document.querySelector(".delete-button");
+  if (btn == null) {
+    const deleteButton = document.querySelector(".delete-button");
     deleteButton.addEventListener("click", (e) => {
-    const index = e.target.dataset.id;
-    const content = document.querySelector(`.book-card[data-id="${index}"]`);
-    content.remove();
-  })
-    }else{
-  btn.addEventListener("click", (e) => {
-    const index = e.target.dataset.id;
-    const content = document.querySelector(`.book-card[data-id="${index}"]`);
-    content.remove();
-  })
-    }
-  
+      const index = e.target.dataset.id;
+      const content = document.querySelector(`.book-card[data-id="${index}"]`);
+      content.remove();
+    });
+  } else {
+    btn.addEventListener("click", (e) => {
+      const index = e.target.dataset.id;
+      const content = document.querySelector(`.book-card[data-id="${index}"]`);
+      content.remove();
+    });
+  }
 }
 
 setDialog();
