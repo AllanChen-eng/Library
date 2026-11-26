@@ -10,6 +10,7 @@ function Book(title = "N/A", author = "N/A", pages = "N/A", read = false) {
 
 function addBookToLibrary(book) {
   myLibrary.push(book);
+  library.appendChild(createBookCard(book));
 }
 
 function setDialog() {
@@ -26,7 +27,7 @@ function setDialog() {
       titleValue.value = "";
       authorValue.value = "";
       pageValue.value = "";
-      readValue.value = false;
+      readValue.checked = false;
   });
   cancel.addEventListener("click", () => {
     bookDialog.close();
@@ -37,8 +38,9 @@ function setDialog() {
       titleValue.value,
       authorValue.value,
       pageValue.value,
-      readValue.value
+      readValue.checked
     );
+    myLibrary.push(bookData);
     library.appendChild(createBookCard(bookData));
     bookDialog.close();
   });
@@ -54,7 +56,7 @@ function createBookCard(book) {
 
   const bookData = document.createElement("div");
   bookData.classList.add("book-data");
-  bookData.appendChild(createBookDataList(book));
+  bookData.appendChild(renderBookData(book));
 
   const bookOptions = document.createElement("div");
   bookOptions.classList.add("options");
@@ -71,7 +73,7 @@ function createBookCard(book) {
   return bookCard;
 }
 
-function createBookDataList(book) {
+function renderBookData(book) {
   const ul = document.createElement("ul");
 
   const title = document.createElement("li");
@@ -91,6 +93,7 @@ function createBookDataList(book) {
   read.textContent = "Read ";
   const readCheck = document.createElement("input");
   readCheck.setAttribute("type", "checkbox");
+  console.log("book is " + book.read);
   readCheck.checked = book.read;
   read.appendChild(readCheck);
 
@@ -102,21 +105,14 @@ function createBookDataList(book) {
   return ul;
 }
 function setDeleteScript(btn) {
-  if (btn == null) { //sets the sample book card button 
-    const deleteButton = document.querySelector(".delete-button");
-    deleteButton.addEventListener("click", (e) => {
-      const index = e.target.dataset.id;
-      const content = document.querySelector(`.book-card[data-id="${index}"]`);
-      content.remove();
-    });
-  } else {
     btn.addEventListener("click", (e) => {
       const index = e.target.dataset.id;
       const content = document.querySelector(`.book-card[data-id="${index}"]`);
+      console.log(myLibrary.findIndex(book =>book.ID == index));
+      console.log(myLibrary);
       content.remove();
     });
-  }
 }
-
+let myFirstBook = new Book("I am Number Four", "Pittacus Lore", 200, false);
+addBookToLibrary(myFirstBook);
 setDialog();
-setDeleteScript();
