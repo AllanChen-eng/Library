@@ -23,6 +23,10 @@ function setDialog() {
   const readValue = document.querySelector("#addRead");
   addBookbtn.addEventListener("click", () => {
     bookDialog.showModal();
+      titleValue.value = "";
+      authorValue.value = "";
+      pageValue.value = "";
+      readValue.value = false;
   });
   cancel.addEventListener("click", () => {
     bookDialog.close();
@@ -98,7 +102,7 @@ function createBookDataList(book) {
   return ul;
 }
 function setDeleteScript(btn) {
-  if (btn == null) {
+  if (btn == null) { //sets the sample book card button 
     const deleteButton = document.querySelector(".delete-button");
     deleteButton.addEventListener("click", (e) => {
       const index = e.target.dataset.id;
