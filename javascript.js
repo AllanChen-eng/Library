@@ -93,7 +93,6 @@ function renderBookData(book) {
   read.textContent = "Read ";
   const readCheck = document.createElement("input");
   readCheck.setAttribute("type", "checkbox");
-  console.log("book is " + book.read);
   readCheck.checked = book.read;
   read.appendChild(readCheck);
 
@@ -108,8 +107,7 @@ function setDeleteScript(btn) {
     btn.addEventListener("click", (e) => {
       const index = e.target.dataset.id;
       const content = document.querySelector(`.book-card[data-id="${index}"]`);
-      console.log(myLibrary.findIndex(book =>book.ID == index));
-      console.log(myLibrary);
+      myLibrary.splice(myLibrary.findIndex(book =>book.ID == index),1);
       content.remove();
     });
 }
